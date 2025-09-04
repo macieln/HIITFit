@@ -30,14 +30,33 @@
 /// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 /// THE SOFTWARE.
 
-import SwiftUI
+import Foundation
 
-struct ExerciseView: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+struct Exercise {
+    let exerciseName: String
+    let videoName: String
+    
+    enum ExerciseEnum: String {
+        case squat = "Squat"
+        case stepUp = "Step Up"
+        case burpee = "Burpee"
+        case sunSalute = "Sun Salute"
     }
 }
 
-#Preview {
-    ExerciseView()
+extension Exercise {
+    static let exercises = [
+        Exercise (
+            exerciseName: ExerciseEnum.squat.rawValue,
+            videoName: "squat"),
+        Exercise (
+            exerciseName: ExerciseEnum.stepUp.rawValue,
+            videoName: "step-up"),
+        Exercise (
+            exerciseName: ExerciseEnum.sunSalute.rawValue,
+            videoName: "burpee"),
+        Exercise (
+            exerciseName: ExerciseEnum.burpee.rawValue,
+            videoName: "sun-salute")
+    ]
 }

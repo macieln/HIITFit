@@ -32,12 +32,23 @@
 
 import SwiftUI
 
-struct WelcomeView: View {
+struct HeaderView: View {
+    let exerciseName: String
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        VStack {
+            Text(exerciseName)
+                .font(.largeTitle)
+            HStack {
+                Image(systemName: "1.circle")
+                Image(systemName: "2.circle")
+                Image(systemName: "3.circle")
+                Image(systemName: "4.circle")
+            }
+            .font(.title2)
+        }
     }
 }
 
-#Preview {
-    WelcomeView()
+#Preview(traits: .sizeThatFitsLayout) {
+    HeaderView(exerciseName: "Squat")
 }
